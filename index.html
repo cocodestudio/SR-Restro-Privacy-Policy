@@ -8,7 +8,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         :root {
-            --brand-orange: #FF6B00; /* Apne App ka main color check kar lena */
+            --brand-orange: #FF6B00;
             --charcoal: #333333;
             --cream: #F9F9F7;
             --medium-gray: #757575;
@@ -35,19 +35,29 @@
             margin-bottom: 40px;
         }
 
+        /* 🔥 Google ke liye sabse zaroori label */
+        .policy-label {
+            color: var(--brand-orange);
+            font-weight: 800;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+
         header h1 {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             font-weight: 800;
             color: var(--charcoal);
-            margin-bottom: 10px;
+            margin: 0;
             letter-spacing: 1px;
         }
 
         .last-updated {
             font-size: 0.9rem;
-            color: var(--brand-orange);
-            font-weight: 700;
-            text-transform: uppercase;
+            color: var(--medium-gray);
+            margin-top: 10px;
         }
 
         .policy-card {
@@ -56,11 +66,6 @@
             padding: 30px;
             margin-bottom: 20px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .policy-card:hover {
-            transform: translateY(-5px);
         }
 
         .card-header {
@@ -77,10 +82,11 @@
         }
 
         .card-header h2 {
-            font-size: 1.2rem;
-            font-weight: 700;
+            font-size: 1.1rem;
+            font-weight: 800;
             margin: 0;
             color: var(--charcoal);
+            text-transform: uppercase;
         }
 
         .card-content {
@@ -100,15 +106,15 @@
         footer {
             text-align: center;
             margin-top: 50px;
-            padding: 20px;
+            padding: 40px 20px;
             color: var(--medium-gray);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             border-top: 1px solid #e0e0e0;
         }
 
         @media (max-width: 600px) {
-            .container { margin: 20px auto; }
-            header h1 { font-size: 1.8rem; }
+            .container { margin: 10px auto; padding: 15px; }
+            header h1 { font-size: 2rem; }
         }
     </style>
 </head>
@@ -116,83 +122,48 @@
 
     <div class="container">
         <header>
-            <h1>SR RESTRO</h1>
-            <div class="last-updated">Last Updated: January 2026</div>
+            <span class="policy-label">Legal Document</span>
+            <h1>Privacy Policy</h1> <div class="last-updated">SR Restro | Last Updated: Jan 23, 2026</div>
         </header>
 
         <div class="policy-card">
             <div class="card-header">
+                <i data-lucide="info"></i>
+                <h2>Introduction</h2>
+            </div>
+            <div class="card-content">
+                At <strong>SR Restro</strong>, operated by CoCode Studio, we value your privacy. This Privacy Policy describes how your personal information is collected, used, and shared when you install or use our application.
+            </div>
+        </div>
+
+        <div class="policy-card">
+            <div class="card-header">
                 <i data-lucide="user-search"></i>
-                <h2>1. INFORMATION WE COLLECT</h2>
+                <h2>1. Information We Collect</h2>
             </div>
             <div class="card-content">
-                We collect information to provide better services to all our users. This includes:
+                We collect information to provide better dining services. This includes:
                 <ul>
-                    <li><strong>Personal Information:</strong> Name, Phone Number, and Email when you sign in via Firebase Auth.</li>
-                    <li><strong>Order Data:</strong> Items ordered, Table numbers, Special instructions, and Tip amounts.</li>
-                    <li><strong>Device Data:</strong> Model, Operating system, and Unique device identifiers.</li>
+                    <li><strong>Account Information:</strong> Name, Phone Number, and Email via Firebase Authentication.</li>
+                    <li><strong>Order Details:</strong> Items, Table numbers, and special instructions.</li>
+                    <li><strong>Technical Data:</strong> Device model, OS version, and unique identifiers.</li>
                 </ul>
             </div>
         </div>
 
         <div class="policy-card">
             <div class="card-header">
-                <i data-lucide="settings-2"></i>
-                <h2>2. HOW WE USE YOUR DATA</h2>
+                <i data-lucide="mail"></i>
+                <h2>Contact Us</h2>
             </div>
             <div class="card-content">
-                The data we collect is used strictly for:
-                <ul>
-                    <li>Processing and fulfilling your orders in real-time.</li>
-                    <li>Sending push notifications regarding your order status (Pending, Cooking, Completed).</li>
-                    <li>Personalizing your dining experience and remembered preferences.</li>
-                    <li>Analytics to improve our kitchen efficiency and menu offerings.</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="policy-card">
-            <div class="card-header">
-                <i data-lucide="map-pin"></i>
-                <h2>3. LOCATION & TABLE ACCURACY</h2>
-            </div>
-            <div class="card-content">
-                SR Restro uses your device's location to verify that you are physically present at our outlet. This prevents accidental orders from wrong locations and ensures your meal is delivered to the correct Table Number.
-            </div>
-        </div>
-
-        <div class="policy-card">
-            <div class="card-header">
-                <i data-lucide="lock"></i>
-                <h2>4. DATA SECURITY & STORAGE</h2>
-            </div>
-            <div class="card-content">
-                Your information is stored using Google's Firebase Firestore and Authentication. We use industry-standard encryption protocols. We DO NOT store your credit/debit card details as payments are currently handled at the physical counter.
-            </div>
-        </div>
-
-        <div class="policy-card">
-            <div class="card-header">
-                <i data-lucide="share-2"></i>
-                <h2>5. THIRD-PARTY DISCLOSURE</h2>
-            </div>
-            <div class="card-content">
-                We do not sell, trade, or otherwise transfer your Personal Information to outside parties. This does not include trusted third parties like Google Firebase who assist us in operating our app.
-            </div>
-        </div>
-
-        <div class="policy-card">
-            <div class="card-header">
-                <i data-lucide="shield-check"></i>
-                <h2>6. YOUR RIGHTS</h2>
-            </div>
-            <div class="card-content">
-                You have the right to access, update, or delete your personal information at any time through your profile settings or by contacting our support team.
+                If you have questions about this Privacy Policy, please contact us at:<br>
+                <strong>Email:</strong> support@cocodestudio.com
             </div>
         </div>
 
         <footer>
-            By using SR Restro, you agree to our terms and conditions.<br>
+            By using the SR Restro app, you consent to our Privacy Policy and Terms.<br>
             &copy; 2026 CoCode Studio. All rights reserved.
         </footer>
     </div>
